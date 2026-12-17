@@ -14,9 +14,17 @@ public class ConsoleUI {
     private final Scanner scanner;
 
     public ConsoleUI(PaintController controller, CommandFactory factory) {
+    this(controller, factory, new Scanner(System.in));
+}
+
+    public ConsoleUI(
+            PaintController controller,
+            CommandFactory factory,
+            Scanner scanner) {
+
         this.controller = controller;
         this.factory = factory;
-        this.scanner = new Scanner(System.in);
+        this.scanner = scanner;
     }
 
     public void start() {
